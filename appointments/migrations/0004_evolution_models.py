@@ -48,6 +48,7 @@ def preserve_availability(apps, schema_editor):
             original = Availability.objects.get(pk=availability['pk'])
             original_availability = original.__dict__
             Availability.objects.create(
+                establishment_professional_id=professional_id,
                 unit_professional=unit_professional,
                 day_of_week=availability['day_of_week'],
                 start_time=availability['start_time'],

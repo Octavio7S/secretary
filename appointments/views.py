@@ -1,52 +1,75 @@
-from django.http import HttpResponse
+
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
+from django.db import IntegrityError, transaction
+from django.shortcuts import redirect, render
+
+from .forms import EstablishmentForm
+from .models import EstablishmentMembership
 
 
-def placeholder(request, view_name):
-    return HttpResponse(f"{view_name} - implementação pendente")
+# ==========================================
+# PAINEL
+# ==========================================
 
-
+@login_required
 def dashboard(request):
-    return placeholder(request, 'Dashboard')
+    memberships = (
+        EstablishmentMembership.objects
+        .filter(
+            user=request.user,
+            is_active=True,
+        )
+        .select_related('establishment')
+    )
+
+    return render(request, 'appointments/dashboard.html', {
+        'memberships': memberships,
+    })
 
 
-def establishment_detail(request):
-    return placeholder(request, 'Estabelecimento')
+# ==========================================
+# ESTABELECIMENTOS
+# ==========================================
 
+@login_required
+def establishment_create(request):
+    if request.method == 'POST':
+        form = EstablishmentForm(request.POST)
 
-def unit_list(request):
-    return placeholder(request, 'Lista de unidades')
+        if form.is_valid():
+            try:
+                with transaction.atomic():
+                    establishment = form.save(commit=False)
+                    establishment.created_by = request.user
+                    establishment.save()
 
+                    EstablishmentMembership.objects.create(
+                        establishment=establishment,
+                        user=request.user,
+                        role='owner',
+                        is_active=True,
+                    )
 
-def unit_create(request):
-    return placeholder(request, 'Criar unidade')
+            except (IntegrityError, ValidationError):
+                messages.error(
+                    request,
+                    'Não foi possível criar o estabelecimento e o vínculo.',
+                )
 
+            else:
+                messages.success(
+                    request,
+                    'Estabelecimento criado com sucesso.',
+                )
+                return redirect('appointments:dashboard')
 
-def professional_list(request):
-    return placeholder(request, 'Lista de profissionais')
+    else:
+        form = EstablishmentForm()
 
-
-def professional_create(request):
-    return placeholder(request, 'Criar profissional')
-
-
-def service_list(request):
-    return placeholder(request, 'Lista de serviços')
-
-
-def service_create(request):
-    return placeholder(request, 'Criar serviço')
-
-
-def agenda(request):
-    return placeholder(request, 'Agenda')
-
-
-def public_establishment(request, establishment_slug):
-    return placeholder(request, f'Estabelecimento público: {establishment_slug}')
-
-
-def public_booking(request, establishment_slug, unit_id):
-    return placeholder(
+    return render(
         request,
-        f'Agendamento público: {establishment_slug} / unidade {unit_id}',
+        'appointments/establishment_form.html',
+        {'form': form},
     )

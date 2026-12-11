@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel</title>
+</head>
+<body>
+    <h1>Painel</h1>
+
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <p>Usuário autenticado: {{ request.user.username }}</p>
+
+    {% if memberships %}
+        <h2>Estabelecimentos com acesso</h2>
+        <ul>
+            {% for membership in memberships %}
+                <li>
+                    {{ membership.establishment.name }}
+                    — {{ membership.get_role_display }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Você ainda não possui estabelecimentos vinculados.</p>
+    {% endif %}
+
+    <p>
+        <a href="{% url 'appointments:establishment_create' %}">
+            Cadastrar estabelecimento
+        </a>
+    </p>
+
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Sair</button>
+    </form>
+</body>
+</html>
