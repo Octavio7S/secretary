@@ -1,45 +1,70 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Painel</title>
-</head>
-<body>
-    <h1>Painel</h1>
+{% extends 'base.html' %}
 
-    {% if messages %}
-        <ul>
-            {% for message in messages %}
-                <li>{{ message }}</li>
-            {% endfor %}
-        </ul>
-    {% endif %}
+{% block title %}Dashboard | Secretary{% endblock %}
 
-    <p>Usuário autenticado: {{ request.user.username }}</p>
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="page-kicker">Visão geral</p>
+            <h1>Dashboard</h1>
+            <p>Estabelecimentos associados à sua conta.</p>
+        </div>
+        <a class="button" href="{% url 'appointments:establishment_create' %}">
+            <span aria-hidden="true">＋</span>
+            Novo estabelecimento
+        </a>
+    </div>
 
     {% if memberships %}
-        <h2>Estabelecimentos com acesso</h2>
-        <ul>
+        <div class="card-grid">
             {% for membership in memberships %}
-                <li>
-                    {{ membership.establishment.name }}
-                    — {{ membership.get_role_display }}
-                </li>
+                <article class="card establishment-card">
+                    <div class="establishment-card-top">
+                        <span class="establishment-avatar" aria-hidden="true">
+                            {{ membership.establishment.name|first|upper }}
+                        </span>
+                        <span class="role-badge">{{ membership.get_role_display }}</span>
+                    </div>
+                    <h2 class="card-title">{{ membership.establishment.name }}</h2>
+                    {% if membership.establishment.address %}
+                        <p class="card-meta">
+                            <span aria-hidden="true">⌖</span>
+                            {{ membership.establishment.address }}
+                        </p>
+                    {% endif %}
+                    {% if membership.establishment.phone_number %}
+                        <p class="card-meta">
+                            <span aria-hidden="true">☎</span>
+                            {{ membership.establishment.phone_number }}
+                        </p>
+                    {% endif %}
+                </article>
             {% endfor %}
-        </ul>
+        </div>
+
+        {% if professionals %}
+            <section class="card list-card professionals-section" aria-labelledby="professionals-title">
+                <h2 id="professionals-title">Profissionais</h2>
+                <ul class="simple-list">
+                    {% for professional_link in professionals %}
+                        <li>
+                            <a href="{% url 'appointments:professional_details' professional_link.professional_id %}">
+                                {{ professional_link.professional.first_name }} {{ professional_link.professional.last_name }}
+                            </a>
+                            <span class="badge">{{ professional_link.establishment.name }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
     {% else %}
-        <p>Você ainda não possui estabelecimentos vinculados.</p>
+        <section class="empty-state" aria-labelledby="empty-dashboard-title">
+            <span class="empty-state-icon" aria-hidden="true">＋</span>
+            <h2 id="empty-dashboard-title">Nenhum estabelecimento vinculado</h2>
+            <p>Você ainda não possui estabelecimentos vinculados.</p>
+            <a class="button button-secondary" href="{% url 'appointments:establishment_create' %}">
+                Cadastrar estabelecimento
+            </a>
+        </section>
     {% endif %}
-
-    <p>
-        <a href="{% url 'appointments:establishment_create' %}">
-            Cadastrar estabelecimento
-        </a>
-    </p>
-
-    <form action="{% url 'logout' %}" method="post">
-        {% csrf_token %}
-        <button type="submit">Sair</button>
-    </form>
-</body>
-</html>
+{% endblock %}

@@ -1,0 +1,13 @@
+<header class="app-header">
+    <div class="header-context">
+        <button class="mobile-menu-button" type="button" data-sidebar-toggle aria-controls="app-sidebar" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+            <span class="visually-hidden">Abrir navegação</span>
+        </button>
+        <p class="header-eyebrow">Área administrativa</p>
+    </div>
+    <div class="user-chip" title="Usuário conectado">
+        <span class="avatar" aria-hidden="true">{{ request.user.username|first|upper }}</span>
+        <span class="user-name">{{ request.user.get_full_name|default:request.user.username }}</span>
+    </div>
+</header>

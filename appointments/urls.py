@@ -14,4 +14,10 @@ urlpatterns = [
         views.establishment_create,
         name='establishment_create',
     ),
+    # Profissionais
+    path(
+        'painel/profissionais/<int:professional_id>/',
+        views.professional_details,
+        name='professional_details',
+    ),
 ]

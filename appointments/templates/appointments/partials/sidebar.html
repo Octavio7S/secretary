@@ -1,0 +1,31 @@
+<aside class="sidebar" id="app-sidebar">
+    <div class="sidebar-top">
+        <a class="brand" href="{% url 'appointments:dashboard' %}" aria-label="Secretary - Painel">
+            <span class="brand-mark">S</span>
+            <span>Secretary</span>
+        </a>
+        <button class="sidebar-close" type="button" data-sidebar-close aria-label="Fechar navegação">×</button>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Navegação principal">
+        <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'appointments:dashboard' %}"{% if request.resolver_match.url_name == 'dashboard' %} aria-current="page"{% endif %}>
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span>Dashboard</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'establishment_create' %}active{% endif %}" href="{% url 'appointments:establishment_create' %}"{% if request.resolver_match.url_name == 'establishment_create' %} aria-current="page"{% endif %}>
+            <span class="nav-icon" aria-hidden="true">＋</span>
+            <span>Novo estabelecimento</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <p class="sidebar-account-label">Conta</p>
+        <form class="sidebar-logout" action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button class="nav-link nav-button" type="submit">
+                <span class="nav-icon" aria-hidden="true">↪</span>
+                <span>Sair</span>
+            </button>
+        </form>
+    </div>
+</aside>

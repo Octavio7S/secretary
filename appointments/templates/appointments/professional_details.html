@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ professional }} | Secretary{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="page-kicker">Profissionais</p>
+            <h1>{{ professional.first_name }} {{ professional.last_name }}</h1>
+            <p>Dados de contato e unidades de atuação cadastradas.</p>
+        </div>
+        <a class="button button-secondary" href="{% url 'appointments:dashboard' %}">
+            <span aria-hidden="true">←</span>
+            Voltar ao painel
+        </a>
+    </div>
+
+    <div class="detail-grid">
+        <section class="card list-card" aria-labelledby="professional-data-title">
+            <h2 id="professional-data-title">Dados profissionais</h2>
+            <dl class="info-list">
+                <div class="info-row">
+                    <dt>Email</dt>
+                    <dd>{{ professional.email|default:'Não informado' }}</dd>
+                </div>
+                <div class="info-row">
+                    <dt>Telefone</dt>
+                    <dd>{{ professional.phone_number|default:'Não informado' }}</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="card list-card" aria-labelledby="professional-units-title">
+            <h2 id="professional-units-title">Unidades de atuação</h2>
+            {% if units %}
+                <ul class="simple-list">
+                    {% for unit in units %}
+                        <li>
+                            <span>{{ unit.establishment_unit.name }}</span>
+                            {% if unit.is_active %}<span class="badge">Ativo</span>{% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="compact-empty-state">
+                    <p>Este profissional ainda não possui unidades vinculadas.</p>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

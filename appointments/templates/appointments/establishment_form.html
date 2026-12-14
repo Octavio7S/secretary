@@ -1,26 +1,41 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>Cadastrar estabelecimento</title>
-</head>
-<body>
-    <h1>Cadastrar estabelecimento</h1>
+{% extends 'base.html' %}
 
-    {% if messages %}
-        <ul>
-            {% for message in messages %}
-                <li>{{ message }}</li>
-            {% endfor %}
-        </ul>
-    {% endif %}
+{% block title %}Cadastrar estabelecimento | Secretary{% endblock %}
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Salvar</button>
-    </form>
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="page-kicker">Estabelecimentos</p>
+            <h1>Cadastrar estabelecimento</h1>
+            <p>Informe os dados principais da organização.</p>
+        </div>
+    </div>
 
-    <p><a href="{% url 'appointments:dashboard' %}">Voltar ao painel</a></p>
-</body>
-</html>
+    <div class="card form-card">
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-error" role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-grid">
+                {% for field in form %}
+                    <div class="form-field{% if field.field.widget.input_type == 'textarea' %} full{% endif %}{% if field.errors %} field-error{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
+                        {% if field.errors %}{{ field.errors }}{% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="form-actions">
+                <a class="button button-secondary" href="{% url 'appointments:dashboard' %}">Cancelar</a>
+                <button class="button" type="submit">Salvar estabelecimento</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

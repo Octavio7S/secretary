@@ -1,0 +1,12 @@
+/* Ajustes específicos das páginas podem ser adicionados aqui sem misturar estilos globais. */
+.dashboard-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: var(--spacing-lg); }
+.summary-card { padding: 16px 18px; }
+.summary-value { display: block; margin-bottom: 2px; font-size: 1.45rem; font-weight: 750; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); gap: 16px; }
+.compact-empty-state { margin: 0; border: 1px dashed var(--color-border); border-radius: var(--radius-sm); padding: 14px; color: var(--color-muted); }
+.compact-empty-state p { margin: 0; }
+
+@media (max-width: 900px) {
+    .dashboard-summary { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+}

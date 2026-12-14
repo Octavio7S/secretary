@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d2947">
+    <title>{% block title %}Secretary{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'appointments/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'appointments/css/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'appointments/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'appointments/css/pages.css' %}">
+    <link rel="stylesheet" href="{% static 'appointments/css/responsive.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    {% if request.user.is_authenticated %}
+        <div class="app-shell">
+            {% include 'appointments/partials/sidebar.html' %}
+            <div class="sidebar-overlay" data-sidebar-overlay aria-hidden="true"></div>
+            <div class="app-main">
+                {% include 'appointments/partials/header.html' %}
+                <main class="app-content" id="main-content">
+                    {% include 'appointments/partials/messages.html' %}
+                    {% block content %}{% endblock %}
+                </main>
+            </div>
+        </div>
+    {% else %}
+        <main class="auth-layout">
+            {% include 'appointments/partials/messages.html' %}
+            {% block auth_content %}{% endblock %}
+        </main>
+    {% endif %}
+
+    <script src="{% static 'appointments/js/main.js' %}" defer></script>
+</body>
+</html>
